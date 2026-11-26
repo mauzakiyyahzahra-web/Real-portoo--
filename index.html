@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zahra Maulida Zakiyyah — Software Developer & Mahasiswi Politeknik IDN</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jersey+25&display=swap');
+    </style>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfigurasi Tema Warna Kalem (Deep Charcoal & Soft Sage Green) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0e1114',
+                            900: '#121619',
+                            800: '#181d22',
+                            700: '#222930',
+                            600: '#2e3740',
+                        },
+                        sage: {
+                            300: '#a3c2ac',
+                            400: '#7fa68a',
+                            500: '#5e8268',
+                            600: '#496651',
+                        },
+                        cream: {
+                            100: '#e8ecea',
+                            200: '#c8d0cc',
+                            300: '#9aa6a0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #121619;
+            color: #e8ecea;
+            overflow-x: hidden;
+            font-family: "Jersey 25", sans-serif;
+        }
+
+        /* Custom Scrollbar Kalem */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121619;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e3740;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5e8268;
+        }
+
+        /* Kursor Typing Effect */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: #7fa68a;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.85s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pola Grid Halus di Background */
+        .bg-subtle-grid {
+            background-image: radial-gradient(rgba(127, 166, 138, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Transisi Kartu Proyek */
+        .project-card {
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(127, 166, 138, 0.45);
+            box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.45);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage-500/30 selection:text-sage-300">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-charcoal-900/80 backdrop-blur-md border-b border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Inisial -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-sage-500/20 border border-sage-400/40 flex items-center justify-center text-sage-400 font-mono font-bold text-sm group-hover:bg-sage-500 group-hover:text-charcoal-900 transition-colors">
+                        ZMZ
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-cream-100">
+                        Zahra<span class="text-sage-400">.</span>
+                    </span>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-1 bg-charcoal-800/80 p-1.5 rounded-full border border-charcoal-700/70">
+                    <a href="#home" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-cream-200 hover:text-cream-100 transition-colors" data-section="home">Beranda</a>
+                    <a href="#about" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-cream-200 hover:text-cream-100 transition-colors" data-section="about">Tentang</a>
+                    <a href="#skills" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-cream-200 hover:text-cream-100 transition-colors" data-section="skills">Keahlian</a>
+                    <a href="#projects" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-cream-200 hover:text-cream-100 transition-colors" data-section="projects">Proyek</a>
+                    <a href="#education" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-cream-200 hover:text-cream-100 transition-colors" data-section="education">Pendidikan</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop & Tombol Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-500/20 hover:bg-sage-500 text-sage-300 hover:text-charcoal-950 border border-sage-400/40 text-sm font-semibold transition-all">
+                        <span>Hubungi Saya</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-cream-200 hover:text-sage-400 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal-800 border-b border-charcoal-700 px-4 pt-2 pb-5 space-y-1.5">
+            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-200 hover:bg-charcoal-700 hover:text-sage-300">Beranda</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-200 hover:bg-charcoal-700 hover:text-sage-300">Tentang Saya</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-200 hover:bg-charcoal-700 hover:text-sage-300">Keahlian</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-200 hover:bg-charcoal-700 hover:text-sage-300">Proyek</a>
+            <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-200 hover:bg-charcoal-700 hover:text-sage-300">Pendidikan</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold bg-sage-500/20 text-sage-300 border border-sage-400/30 mt-2 text-center">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 bg-subtle-grid overflow-hidden">
+        <!-- Ambient Glow Halus -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-sage-500/10 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 right-0 w-80 h-80 bg-charcoal-600/30 rounded-full blur-3xl"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Kolom Kiri: Teks & CTA -->
+                <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+                    <!-- Badge Status Kampus -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-charcoal-800/90 border border-charcoal-700 text-xs sm:text-sm font-medium text-sage-300 mb-6 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-sage-400 animate-pulse"></span>
+                        <span>Mahasiswi Politeknik IDN • Programming / Developer</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-cream-100 leading-tight tracking-tight mb-4">
+                        Halo, Saya <br class="hidden sm:inline">
+                        <span class="text-sage-400">Zahra Maulida Zakiyyah</span>
+                    </h1>
+
+                    <!-- Typing Effect JS -->
+                    <div class="h-9 sm:h-11 flex items-center justify-center lg:justify-start mb-6">
+                        <span class="font-mono text-base sm:text-xl text-cream-200">
+                            &gt; <span id="typing-text" class="text-sage-300 font-semibold"></span><span class="typing-cursor"></span>
+                        </span>
+                    </div>
+
+                    <p class="text-cream-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Mahasiswi program studi <strong class="text-cream-100 font-medium">Programming / Software Development</strong> di <strong class="text-cream-100 font-medium">Politeknik IDN</strong>. Saya antusias membangun aplikasi web yang fungsional, antarmuka pengguna yang bersih dan nyaman dilihat, serta media interaktif yang bermanfaat.
+                    </p>
+
+                    <!-- Tombol Aksi -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#projects" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-sage-500 hover:bg-sage-400 text-charcoal-950 font-bold text-sm sm:text-base transition-all shadow-lg shadow-sage-500/15 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Lihat Proyek Saya</span>
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-charcoal-800 hover:bg-charcoal-700 text-cream-100 border border-charcoal-600 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-regular fa-user"></i>
+                            <span>Kenali Lebih Dekat</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Statistik / Highlight -->
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 mt-10 pt-8 border-t border-charcoal-700/70">
+                        <div>
+                            <p class="font-mono text-xl sm:text-2xl font-bold text-cream-100">IDN</p>
+                            <p class="text-xs text-cream-300 mt-0.5">Politeknik</p>
+                        </div>
+                        <div>
+                            <p class="font-mono text-xl sm:text-2xl font-bold text-sage-400">4+</p>
+                            <p class="text-xs text-cream-300 mt-0.5">Proyek Terpilih</p>
+                        </div>
+                        <div>
+                            <p class="font-mono text-xl sm:text-2xl font-bold text-cream-100">Fullstack</p>
+                            <p class="text-xs text-cream-300 mt-0.5">& UI/UX Focus</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Foto Profil Utama -->
+                <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                    <div class="relative group">
+                        <!-- Dekorasi Frame Belakang -->
+                        <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-sage-500/25 via-charcoal-700/40 to-sage-400/20 blur-md group-hover:blur-lg transition-all duration-500"></div>
+                        <div class="absolute -bottom-4 -right-4 w-full h-full rounded-[1.75rem] border border-sage-400/30 bg-charcoal-800/40 -z-10"></div>
+
+                        <!-- Kartu Foto Utama -->
+                        <div class="relative w-64 sm:w-72 md:w-80 rounded-[1.75rem] overflow-hidden bg-charcoal-800 border-2 border-charcoal-600/90 shadow-2xl">
+                            <div class="aspect-[3/4] w-full overflow-hidden bg-charcoal-700">
+                                <img 
+                                    src="WhatsApp Image 2026-08-24 at 10.05.48.jpeg" 
+                                    alt="Foto Profil Zahra Maulida Zakiyyah - Mahasiswi Politeknik IDN" 
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x800/181d22/7fa68a?text=Zahra+Maulida+Z';"
+                                >
+                            </div>
+                            <!-- Caption Bawah Foto -->
+                            <div class="p-4 bg-charcoal-800/95 backdrop-blur-sm border-t border-charcoal-700 flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-bold text-cream-100">Zahra Maulida Z.</p>
+                                    <p class="text-xs font-mono text-sage-400">Software Developer</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-sage-500/15 border border-sage-400/30 text-[11px] font-mono text-sage-300">
+                                    IDN '26
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TENTANG SAYA (ABOUT) ==================== -->
+    <section id="about" class="py-20 sm:py-24 bg-charcoal-800/40 border-y border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs uppercase tracking-widest text-sage-400">01 // Profil Singkat</span>
+                    <div class="h-px w-12 bg-sage-400/40"></div>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cream-100 mb-10">Tentang Saya</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+                <!-- Narasi Diri -->
+                <div class="lg:col-span-7 bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-8 shadow-lg">
+                    <h3 class="text-xl font-bold text-cream-100 mb-4 flex items-center gap-2.5">
+                        <i class="fa-solid fa-code text-sage-400"></i>
+                        <span>Membangun Solusi Digital dengan Ketelitian & Estetika</span>
+                    </h3>
+                    <div class="space-y-4 text-cream-300 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            Perkenalkan, saya <strong class="text-cream-100">Zahra Maulida Zakiyyah</strong>, seorang mahasiswi di <strong class="text-cream-100">Politeknik IDN</strong> yang menempuh program studi <strong class="text-sage-300">Programming / Software Development</strong>. Saya memiliki ketertarikan besar pada bagaimana baris-baris kode dapat diubah menjadi aplikasi web yang memudahkan aktivitas sehari-hari.
+                        </p>
+                        <p>
+                            Dalam setiap pengembangan proyek, saya tidak hanya berfokus pada logika pemrograman di sisi backend maupun frontend, tetapi juga memperhatikan pengalaman pengguna (<em class="text-cream-200">UI/UX Design</em>) agar antarmuka terasa intuitif, responsif, dan nyaman dipandang. Selain pengembangan web, saya juga senang mengeksplorasi pembuatan game edukasi serta media interaktif berbasis JavaScript.
+                        </p>
+                    </div>
+
+                    <!-- Fokus Minat Pills -->
+                    <div class="mt-6 pt-6 border-t border-charcoal-700/80 flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-charcoal-900 border border-charcoal-700 text-xs font-medium text-cream-200">
+                            <i class="fa-solid fa-globe text-sage-400 mr-1.5"></i>Full-Stack Web Dev
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-charcoal-900 border border-charcoal-700 text-xs font-medium text-cream-200">
+                            <i class="fa-solid fa-pen-nib text-sage-400 mr-1.5"></i>UI/UX Prototyping
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-charcoal-900 border border-charcoal-700 text-xs font-medium text-cream-200">
+                            <i class="fa-solid fa-gamepad text-sage-400 mr-1.5"></i>Interactive & Edu Games
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kartu Biodata Terstruktur -->
+                <div class="lg:col-span-5 bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-8 shadow-lg">
+                    <div class="flex items-center gap-4 pb-6 mb-6 border-b border-charcoal-700">
+                        <img 
+                            src="WhatsApp Image 2026-08-24 at 10.05.48.jpeg" 
+                            alt="Avatar Zahra Maulida Zakiyyah" 
+                            class="w-16 h-16 rounded-2xl object-cover object-top border border-sage-400/40"
+                            onerror="this.onerror=null; this.src='https://placehold.co/120x120/181d22/7fa68a?text=ZMZ';"
+                        >
+                        <div>
+                            <h4 class="font-bold text-cream-100 text-base">Biodata Mahasiswi</h4>
+                            <p class="text-xs text-sage-400 font-mono mt-0.5">Status: Aktif Kuliah & Proyek</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-3 border-b border-charcoal-700/60">
+                            <span class="text-cream-300">Nama Lengkap</span>
+                            <span class="font-semibold text-cream-100 sm:text-right">Zahra Maulida Zakiyyah</span>
+                        </li>
+                        <li class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-3 border-b border-charcoal-700/60">
+                            <span class="text-cream-300">Institusi</span>
+                            <span class="font-semibold text-cream-100 sm:text-right">Politeknik IDN</span>
+                        </li>
+                        <li class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-3 border-b border-charcoal-700/60">
+                            <span class="text-cream-300">Program Studi</span>
+                            <span class="font-semibold text-sage-300 sm:text-right">Programming / Developer</span>
+                        </li>
+                        <li class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-3 border-b border-charcoal-700/60">
+                            <span class="text-cream-300">Domisili</span>
+                            <span class="font-semibold text-cream-100 sm:text-right">Bogor, Jawa Barat</span>
+                        </li>
+                        <li class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                            <span class="text-cream-300">Bahasa</span>
+                            <span class="font-semibold text-cream-100 sm:text-right">Indonesia, Inggris (Teknis)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEAHLIAN (SKILLS) ==================== -->
+    <section id="skills" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 reveal">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="font-mono text-xs uppercase tracking-widest text-sage-400">02 // Tech Stack</span>
+                        <div class="h-px w-12 bg-sage-400/40"></div>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cream-100">Keahlian & Teknologi</h2>
+                </div>
+
+                <!-- Tab Filter Interaktif JS -->
+                <div class="inline-flex flex-wrap gap-2 bg-charcoal-800 p-1.5 rounded-2xl border border-charcoal-700">
+                    <button class="skill-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sage-500 text-charcoal-950" data-skill-tab="web">
+                        Web & Backend
+                    </button>
+                    <button class="skill-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-cream-200 hover:text-cream-100" data-skill-tab="design">
+                        UI/UX & Design
+                    </button>
+                    <button class="skill-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-cream-200 hover:text-cream-100" data-skill-tab="other">
+                        Game & Tools
+                    </button>
+                </div>
+            </div>
+
+            <!-- Container Kartu Keahlian (Dirender dinamis via JS agar bar teranimasi ulang) -->
+            <div id="skills-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+                <!-- Konten akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROYEK UNGGULAN (PROJECTS) ==================== -->
+    <section id="projects" class="py-20 sm:py-24 bg-charcoal-800/40 border-y border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 reveal">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="font-mono text-xs uppercase tracking-widest text-sage-400">03 // Portofolio Karya</span>
+                        <div class="h-px w-12 bg-sage-400/40"></div>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cream-100">Proyek Unggulan</h2>
+                    <p class="text-cream-300 text-sm mt-2">Klik pada kartu proyek untuk melihat detail fitur dan teknologi yang digunakan.</p>
+                </div>
+
+                <!-- Filter Kategori Proyek -->
+                <div class="flex flex-wrap gap-2">
+                    <button class="project-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sage-500 text-charcoal-950 transition-all" data-filter="all">
+                        Semua
+                    </button>
+                    <button class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-800 text-cream-200 border border-charcoal-700 hover:border-sage-400/50 transition-all" data-filter="webapp">
+                        Web App
+                    </button>
+                    <button class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-800 text-cream-200 border border-charcoal-700 hover:border-sage-400/50 transition-all" data-filter="uiux">
+                        UI/UX
+                    </button>
+                    <button class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-800 text-cream-200 border border-charcoal-700 hover:border-sage-400/50 transition-all" data-filter="game">
+                        Game & Interactive
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Proyek -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 reveal">
+                <!-- Proyek 1: Cuan -->
+                <article class="project-card bg-charcoal-800 border border-charcoal-700 rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="webapp" data-project-id="cuan">
+                    <div>
+                        <!-- Ilustrasi Header Kartu (SVG / UI Preview) -->
+                        <div class="h-48 bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-sage-600/20 p-6 flex flex-col justify-between border-b border-charcoal-700 relative overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-3 py-1 rounded-lg bg-charcoal-900/90 border border-charcoal-600 font-mono text-xs text-sage-300">Web App</span>
+                                <span class="w-9 h-9 rounded-xl bg-charcoal-900/80 border border-charcoal-700 flex items-center justify-center text-sage-400">
+                                    <i class="fa-solid fa-wallet"></i>
+                                </span>
+                            </div>
+                            <div class="z-10">
+                                <p class="font-mono text-xs text-cream-300">Full-Stack Collaboration</p>
+                                <h3 class="text-2xl font-extrabold text-cream-100 tracking-tight mt-0.5">Kunjungan wisata</h3>
+                            </div>
+                            <i class="fa-solid fa-chart-line absolute -right-4 -bottom-4 text-8xl text-sage-400/10"></i>
+                        </div>
+
+                        <div class="p-6">
+                            <h4 class="text-lg font-bold text-cream-100 mb-2">Aplikasi Web Explore Indonesia</h4>
+                            <p class="text-cream-300 text-sm leading-relaxed mb-5">
+                               Website ini menyediakan informasi berbagai destinasi wisata populer seperti Bali, Raja Ampat, Gunung Bromo, Labuan Bajo, Yogyakarta, dan Lombok. Selain itu, terdapat fitur paket wisata, galeri foto, pencarian destinasi, informasi tentang website, serta formulir pemesanan perjalanan.
+                                Tujuan utama website ini adalah memudahkan pengguna dalam mencari informasi tempat wisata, memilih paket perjalanan, dan merencanakan liburan di Indonesia dengan lebih mudah dan praktis.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2 border-t border-charcoal-700/50">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Laravel</span>
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Livewire</span>
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">MySQL</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
+                            Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Proyek 2: Dashboard Jadwal & Presensi Guru -->
+                <article class="project-card bg-charcoal-800 border border-charcoal-700 rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="uiux" data-project-id="dashboard-guru">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-sage-500/25 p-6 flex flex-col justify-between border-b border-charcoal-700 relative overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-3 py-1 rounded-lg bg-charcoal-900/90 border border-charcoal-600 font-mono text-xs text-sage-300">UI/UX & Web</span>
+                                <span class="w-9 h-9 rounded-xl bg-charcoal-900/80 border border-charcoal-700 flex items-center justify-center text-sage-400">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                </span>
+                            </div>
+                            <div class="z-10">
+                                <p class="font-mono text-xs text-cream-300">School Management System</p>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-cream-100 tracking-tight mt-0.5">Dashboard Jadwal & Presensi</h3>
+                            </div>
+                            <i class="fa-solid fa-chalkboard-user absolute -right-4 -bottom-4 text-8xl text-sage-400/10"></i>
+                        </div>
+
+                        <div class="p-6">
+                            <h4 class="text-lg font-bold text-cream-100 mb-2">Sistem Jadwal & Kehadiran Guru</h4>
+                            <p class="text-cream-300 text-sm leading-relaxed mb-5">
+                                Perancangan PRD serta prototipe antarmuka sistem manajemen jadwal mengajar dan rekap presensi guru dengan palet hijau lembut yang ramah pengguna dan mudah dinavigasi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2 border-t border-charcoal-700/50">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Figma</span>
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">HTML/CSS</span>
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">JavaScript</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
+                            Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Proyek 3: Explore Indonesia -->
+                <article class="project-card bg-charcoal-800 border border-charcoal-700 rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="webapp" data-project-id="explore-indonesia">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-sage-600/20 p-6 flex flex-col justify-between border-b border-charcoal-700 relative overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-3 py-1 rounded-lg bg-charcoal-900/90 border border-charcoal-600 font-mono text-xs text-sage-300">Frontend Web</span>
+                                <span class="w-9 h-9 rounded-xl bg-charcoal-900/80 border border-charcoal-700 flex items-center justify-center text-sage-400">
+                                    <i class="fa-solid fa-compass"></i>
+                                </span>
+                            </div>
+                            <div class="z-10">
+                                <p class="font-mono text-xs text-cream-300">Interactive Tourism Platform</p>
+                                <h3 class="text-2xl font-extrabold text-cream-100 tracking-tight mt-0.5">Explore Indonesia</h3>
+                            </div>
+                            <i class="fa-solid fa-map-location-dot absolute -right-4 -bottom-4 text-8xl text-sage-400/10"></i>
+                        </div>
+
+                        <div class="p-6">
+                            <h4 class="text-lg font-bold text-cream-100 mb-2">Website Pariwisata Interaktif Nusantara</h4>
+                            <p class="text-cream-300 text-sm leading-relaxed mb-5">
+                                Platform informasi destinasi wisata unggulan di Indonesia yang dilengkapi galeri interaktif, filter wilayah, dan panduan perjalanan yang responsif di berbagai ukuran layar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2 border-t border-charcoal-700/50">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">HTML5</span>
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">JavaScript</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
+                            Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Proyek 4: Game Edukasi Interaktif PAUD & Arena 3D -->
+                <article class="project-card bg-charcoal-800 border border-charcoal-700 rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="game" data-project-id="edu-game">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-sage-500/25 p-6 flex flex-col justify-between border-b border-charcoal-700 relative overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-3 py-1 rounded-lg bg-charcoal-900/90 border border-charcoal-600 font-mono text-xs text-sage-300">Game & Interactive</span>
+                                <span class="w-9 h-9 rounded-xl bg-charcoal-900/80 border border-charcoal-700 flex items-center justify-center text-sage-400">
+                                    <i class="fa-solid fa-puzzle-piece"></i>
+                                </span>
+                            </div>
+                            <div class="z-10">
+                                <p class="font-mono text-xs text-cream-300">Creative Coding & Audio-Visual</p>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-cream-100 tracking-tight mt-0.5">Game Edukasi PAUD & Arena 3D</h3>
+                            </div>
+                            <i class="fa-solid fa-gamepad absolute -right-4 -bottom-4 text-8xl text-sage-400/10"></i>
+                        </div>
+
+                        <div class="p-6">
+                            <h4 class="text-lg font-bold text-cream-100 mb-2">Koleksi Mini-Game Edukatif & Simulasi</h4>
+                            <p class="text-cream-300 text-sm leading-relaxed mb-5">
+                                Pengembangan permainan edukasi anak usia dini dan simulasi interaktif berbasis web dengan efek suara sintetis, animasi responsif, serta kontrol ramah layar sentuh.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2 border-t border-charcoal-700/50">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Canvas / 3D</span>
+                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Web Audio</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
+                            Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PENDIDIKAN & PENGALAMAN ==================== -->
+    <section id="education" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs uppercase tracking-widest text-sage-400">04 // Perjalanan Akademik</span>
+                    <div class="h-px w-12 bg-sage-400/40"></div>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cream-100 mb-12">Pendidikan & Pengalaman Proyek</h2>
+            </div>
+
+            <div class="relative border-l-2 border-charcoal-700 ml-3 sm:ml-6 space-y-10 reveal">
+                <!-- Item 1: Politeknik IDN -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sage-400 ring-4 ring-charcoal-900"></span>
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-7 shadow-md">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-2 font-mono text-xs text-sage-300 bg-sage-500/15 border border-sage-400/30 px-3 py-1 rounded-lg w-fit">
+                                <i class="fa-solid fa-graduation-cap"></i> 2026 — Sekarang
+                            </span>
+                            <span class="text-xs font-mono text-cream-300">Bogor, Indonesia</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-cream-100">Politeknik IDN</h3>
+                        <p class="text-sm font-semibold text-sage-400 mb-3">Program Studi Programming / Software Developer</p>
+                        <p class="text-sm text-cream-300 leading-relaxed">
+                            Mendalami rekayasa perangkat lunak modern, pengembangan aplikasi web full-stack (PHP, Laravel, JavaScript), perancangan basis data relasional (MySQL), algoritma pemrograman, serta praktik kolaborasi tim menggunakan Git.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Pengalaman Kolaborasi & Proyek -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-charcoal-600 border-2 border-sage-400 ring-4 ring-charcoal-900"></span>
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-7 shadow-md">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-2 font-mono text-xs text-cream-200 bg-charcoal-900 border border-charcoal-600 px-3 py-1 rounded-lg w-fit">
+                                <i class="fa-solid fa-laptop-code text-sage-400"></i> Proyek & Kolaborasi Tim
+                            </span>
+                            <span class="text-xs font-mono text-cream-300">Web & UI/UX Development</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-cream-100">Pengembangan Aplikasi & Perancangan Sistem</h3>
+                        <p class="text-sm font-semibold text-sage-400 mb-3">Full-Stack Developer & UI/UX Designer</p>
+                        <ul class="space-y-2 text-sm text-cream-300 leading-relaxed list-disc list-inside">
+                            <li>Berkolaborasi membangun aplikasi web berbasis <strong class="text-cream-100">Laravel & Livewire</strong> dengan struktur kode bersih dan fitur registrasi terintegrasi.</li>
+                            <li>Menyusun <strong class="text-cream-100">Product Requirements Document (PRD)</strong> dan prototipe interaktif untuk sistem informasi jadwal dan presensi pengajar.</li>
+                            <li>Mengembangkan media pembelajaran interaktif dan permainan edukasi berbasis <strong class="text-cream-100">JavaScript</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAK (CONTACT) ==================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-charcoal-800/40 border-t border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs uppercase tracking-widest text-sage-400">05 // Mari Terhubung</span>
+                    <div class="h-px w-12 bg-sage-400/40"></div>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cream-100 mb-4">Hubungi Saya</h2>
+                <p class="text-cream-300 text-sm sm:text-base max-w-2xl mb-10">
+                    Tertarik untuk berdiskusi mengenai proyek pengembangan web, kolaborasi desain UI/UX, atau sekadar menyapa? Silakan kirim pesan melalui formulir di bawah ini.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+                <!-- Info Kontak & Salin Email -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Kartu Email dengan Fitur Copy JS -->
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-2xl p-5 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-sage-500/15 border border-sage-400/30 flex items-center justify-center text-sage-400 shrink-0">
+                                <i class="fa-regular fa-envelope text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs text-cream-300">Email</p>
+                                <p id="email-address" class="text-sm font-mono font-medium text-cream-100 truncate">zahra.trpl2026@.idn.ac.id</p>
+                            </div>
+                        </div>
+                        <button id="copy-email-btn" type="button" title="Salin Email" class="px-3 py-2 rounded-xl bg-charcoal-900 hover:bg-sage-500 text-cream-200 hover:text-charcoal-950 border border-charcoal-600 text-xs font-semibold transition-all shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i> Salin
+                        </button>
+                    </div>
+
+                    <!-- Kartu Institusi & Lokasi -->
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-sage-500/15 border border-sage-400/30 flex items-center justify-center text-sage-400 shrink-0">
+                            <i class="fa-solid fa-location-dot text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-cream-300">Kampus & Domisili</p>
+                            <p class="text-sm font-semibold text-cream-100">Politeknik IDN • Bogor, Jawa Barat</p>
+                        </div>
+                    </div>
+
+                    <!-- Tautan Sosial Media -->
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-2xl p-5">
+                        <p class="text-xs text-cream-300 mb-3">Temukan Saya di Platform Lain</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-charcoal-900 hover:bg-charcoal-700 border border-charcoal-700 text-sm font-medium text-cream-100 transition-colors">
+                                <i class="fa-brands fa-github text-sage-400"></i> GitHub
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-charcoal-900 hover:bg-charcoal-700 border border-charcoal-700 text-sm font-medium text-cream-100 transition-colors">
+                                <i class="fa-brands fa-linkedin text-sage-400"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulir Pesan Interaktif -->
+                <div class="lg:col-span-7 bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-8 shadow-lg">
+                    <form id="contact-form" class="space-y-4" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold text-cream-200 mb-1.5">Nama Lengkap</label>
+                                <input type="text" id="sender-name" name="name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-charcoal-600 text-sm text-cream-100 placeholder-cream-300/50 focus:outline-none focus:border-sage-400 transition-colors">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-xs font-semibold text-cream-200 mb-1.5">Alamat Email</label>
+                                <input type="email" id="sender-email" name="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-charcoal-600 text-sm text-cream-100 placeholder-cream-300/50 focus:outline-none focus:border-sage-400 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sender-subject" class="block text-xs font-semibold text-cream-200 mb-1.5">Subjek</label>
+                            <input type="text" id="sender-subject" name="subject" required placeholder="Kolaborasi Proyek / Pertanyaan" class="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-charcoal-600 text-sm text-cream-100 placeholder-cream-300/50 focus:outline-none focus:border-sage-400 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-xs font-semibold text-cream-200 mb-1.5">Pesan</label>
+                            <textarea id="sender-message" name="message" rows="4" required placeholder="Tuliskan pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-charcoal-600 text-sm text-cream-100 placeholder-cream-300/50 focus:outline-none focus:border-sage-400 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-sage-500 hover:bg-sage-400 text-charcoal-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-md">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            <span>Kirim Pesan</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-8 bg-charcoal-950 border-t border-charcoal-800 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs sm:text-sm text-cream-300">
+                &copy; <span id="current-year"></span> <strong class="text-cream-100">Zahra Maulida Zakiyyah</strong>. Mahasiswi Politeknik IDN.
+            </p>
+            <p class="text-xs font-mono text-cream-300/80">
+                Dibuat dengan <span class="text-sage-400">&hearts;</span> menggunakan HTML, Tailwind CSS & JavaScript
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL PROYEK ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-950/80 backdrop-blur-sm">
+        <div class="bg-charcoal-800 border border-charcoal-600 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative transform transition-all">
+            <button id="close-modal-btn" aria-label="Tutup Modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-charcoal-900 hover:bg-charcoal-700 border border-charcoal-700 text-cream-200 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span id="modal-category" class="inline-block px-3 py-1 rounded-lg bg-sage-500/15 border border-sage-400/30 font-mono text-xs text-sage-300 mb-3">
+                Kategori
+            </span>
+            <h3 id="modal-title" class="text-2xl font-bold text-cream-100 mb-2">Judul Proyek</h3>
+            <p id="modal-subtitle" class="text-sm font-medium text-sage-400 mb-4">Subjudul Proyek</p>
+            
+            <div class="bg-charcoal-900/80 border border-charcoal-700 rounded-2xl p-4 mb-5">
+                <p id="modal-description" class="text-sm text-cream-200 leading-relaxed">
+                    Deskripsi lengkap proyek.
+                </p>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-xs font-semibold text-cream-300 uppercase tracking-wider mb-2">Fitur & Peran Utama:</p>
+                <ul id="modal-highlights" class="space-y-1.5 text-sm text-cream-200 list-disc list-inside">
+                    <!-- Diisi oleh JS -->
+                </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-charcoal-700">
+                <div id="modal-tags" class="flex flex-wrap gap-1.5">
+                    <!-- Diisi oleh JS -->
+                </div>
+                <button id="modal-done-btn" class="px-5 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-400 text-charcoal-950 font-bold text-xs transition-colors">
+                    Tutup Pratinjau
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFIKASI TOAST CUSTOM (PENGGANTI ALERT) ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-charcoal-800 border border-sage-400/50 text-cream-100 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div id="toast-icon" class="w-7 h-7 rounded-lg bg-sage-500/20 text-sage-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <p id="toast-message" class="text-xs sm:text-sm font-medium">Pesan notifikasi</p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set tahun otomatis di footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. TYPING EFFECT DI HERO SECTION
+            const roles = [
+                "Software Developer",
+                "Web Developer",
+                "UI/UX Enthusiast",
+                "Mahasiswi Politeknik IDN"
+            ];
+            const typingElement = document.getElementById('typing-text');
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                if (isDeleting) {
+                    typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let speed = isDeleting ? 45 : 95;
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    speed = 1800; // Jeda saat teks selesai diketik
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    speed = 350;
+                }
+
+                setTimeout(typeEffect, speed);
+            }
+            typeEffect();
+
+            // 2. MOBILE MENU TOGGLE
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. DATA & INTERAKTIVITAS KEAHLIAN (SKILLS TABS)
+            const skillsData = {
+                web: [
+                    { name: "HTML5 & CSS3", level: 70, icon: "fa-brands fa-html5", desc: "Struktur semantik & layout responsif modern" },
+                    { name: "JavaScript (ES6+)", level: 50, icon: "fa-brands fa-js", desc: "Manipulasi DOM, interaktivitas & logika aplikasi" },
+                    { name: "PHP & Laravel", level: 67, icon: "fa-brands fa-laravel", desc: "Pengembangan backend MVC, routing & autentikasi" },
+                    { name: "Laravel Livewire", level:65, icon: "fa-solid fa-bolt", desc: "Antarmuka reaktif full-stack tanpa reload" },
+                    { name: "MySQL Database", level: 65, icon: "fa-solid fa-database", desc: "Perancangan skema relasional & query efisien" },
+                    { name: "Tailwind CSS", level: 70, icon: "fa-solid fa-wind", desc: "Styling cepat dengan sistem desain konsisten" }
+                ],
+                design: [
+                    { name: "Figma Prototyping", level: 50, icon: "fa-brands fa-figma", desc: "Wireframing, komponen UI & prototipe interaktif" },
+                    { name: "Responsive Web Design", level: 54, icon: "fa-solid fa-mobile-screen", desc: "Adaptasi optimal untuk layar mobile hingga desktop" },
+                    { name: "UI Color & Typography", level: 63, icon: "fa-solid fa-palette", desc: "Pemilihan palet warna nyaman & hierarki visual" },
+                    { name: "Digital Illustration", level: 55, icon: "fa-solid fa-pen-nib", desc: "Aset visual, ikonografi & karakter 2D" }
+                ],
+                other: [
+                    { name: "Game Logic & Interactive", level: 62, icon: "fa-solid fa-gamepad", desc: "Mekanika game edukasi, skor & interaksi sentuh" },
+                    { name: "Git & GitHub", level: 75, icon: "fa-brands fa-git-alt", desc: "Version control, branching & kolaborasi tim" },
+                    { name: "Product Requirement (PRD)", level: 70, icon: "fa-solid fa-file-lines", desc: "Dokumentasi alur sistem & spesifikasi fitur" }
+                ]
+            };
+
+            const skillsContainer = document.getElementById('skills-container');
+            const skillTabBtns = document.querySelectorAll('.skill-tab-btn');
+
+            function renderSkills(category) {
+                const items = skillsData[category] || [];
+                skillsContainer.innerHTML = items.map(skill => `
+                    <div class="bg-charcoal-800 border border-charcoal-700 hover:border-sage-400/40 rounded-2xl p-5 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-sage-500/15 border border-sage-400/30 flex items-center justify-center text-sage-400">
+                                    <i class="${skill.icon} text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-cream-100 text-sm sm:text-base">${skill.name}</h3>
+                                    <p class="text-xs text-cream-300">${skill.desc}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-cream-300">Penguasaan</span>
+                                <span class="text-sage-400 font-semibold">${skill.level}%</span>
+                            </div>
+                            <div class="w-full h-2 bg-charcoal-900 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-sage-400 rounded-full transition-all duration-700 ease-out" style="width: 0%" data-target="${skill.level}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Trigger animasi width bar setelah elemen masuk ke DOM
+                requestAnimationFrame(() => {
+                    document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-target');
+                    });
+                });
+            }
+
+            // Render tab default
+            renderSkills('web');
+
+            skillTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    skillTabBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-sage-500', 'text-charcoal-950');
+                        b.classList.add('text-cream-200');
+                    });
+                    btn.classList.add('active', 'bg-sage-500', 'text-charcoal-950');
+                    btn.classList.remove('text-cream-200');
+                    renderSkills(btn.getAttribute('data-skill-tab'));
+                });
+            });
+
+            // 4. FILTER KATEGORI PROYEK
+            const filterBtns = document.querySelectorAll('.project-filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-sage-500', 'text-charcoal-950');
+                        b.classList.add('bg-charcoal-800', 'text-cream-200', 'border', 'border-charcoal-700');
+                    });
+                    btn.classList.add('active', 'bg-sage-500', 'text-charcoal-950');
+                    btn.classList.remove('bg-charcoal-800', 'text-cream-200', 'border', 'border-charcoal-700');
+
+                    projectCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 20);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(12px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 250);
+                        }
+                    });
+                });
+            });
+
+            // 5. MODAL DETAIL PROYEK
+            const projectDetails = {
+                'cuan': {
+                    category: 'Web Application • Full-Stack',
+                    title: 'Cuan — Sistem Manajemen & Registrasi',
+                    subtitle: 'Proyek Kolaborasi Pengembangan Web',
+                    description: 'Cuan merupakan aplikasi web yang dirancang untuk mengelola proses registrasi pengguna, pencatatan transaksi/data, serta dashboard pemantauan secara real-time menggunakan arsitektur Laravel dan komponen interaktif Livewire.',
+                    highlights: [
+                        'Implementasi sistem registrasi dan autentikasi pengguna yang aman.',
+                        'Pengelolaan data terintegrasi dengan basis data relasional MySQL.',
+                        'Antarmuka dinamis berbasis Laravel Livewire dengan performa responsif.'
+                    ],
+                    tags: ['PHP', 'Laravel', 'Livewire', 'MySQL', 'Tailwind CSS']
+                },
+                'dashboard-guru': {
+                    category: 'UI/UX Design & Web Prototype',
+                    title: 'Dashboard Jadwal & Presensi Guru',
+                    subtitle: 'Sistem Informasi Manajemen Sekolah',
+                    description: 'Perancangan pengalaman pengguna (UI/UX) dan prototipe web untuk memudahkan pihak sekolah dan tenaga pengajar memantau jadwal pelajaran harian serta rekapitulasi kehadiran secara efisien.',
+                    highlights: [
+                        'Penyusunan Product Requirements Document (PRD) dan user flow lengkap.',
+                        'Desain antarmuka kalem dengan palet hijau lembut yang ramah di mata.',
+                        'Tampilan tabel jadwal dan status presensi yang adaptif di perangkat mobile.'
+                    ],
+                    tags: ['Figma', 'PRD', 'UI/UX Research', 'HTML/CSS', 'JavaScript']
+                },
+                'explore-indonesia': {
+                    category: 'Frontend Web Development',
+                    title: 'Explore Indonesia',
+                    subtitle: 'Platform Informasi Pariwisata Nusantara',
+                    description: 'Website informatif yang memperkenalkan keindahan destinasi wisata dari berbagai provinsi di Indonesia dengan penyajian visual yang terstruktur dan navigasi eksplorasi yang mudah.',
+                    highlights: [
+                        'Katalog destinasi wisata interaktif dengan ringkasan informasi budaya & lokasi.',
+                        'Tata letak modern menggunakan pendekatan mobile-first responsive design.',
+                        'Optimasi pemuatan gambar dan interaksi ringan berbasis Vanilla JavaScript.'
+                    ],
+                    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI']
+                },
+                'edu-game': {
+                    category: 'Game & Interactive Media',
+                    title: 'Game Edukasi PAUD & Simulasi Arena 3D',
+                    subtitle: 'Media Pembelajaran & Eksplorasi Interaktif',
+                    description: 'Kumpulan permainan interaktif berbasis browser yang menggabungkan edukasi dasar untuk anak usia dini serta eksperimen visual 3D dengan kontrol yang intuitif.',
+                    highlights: [
+                        'Mekanika permainan edukatif (pengenalan bentuk, warna, dan logika dasar).',
+                        'Efek audio sintetis interaktif tanpa ketergantungan file eksternal.',
+                        'Dukungan penuh untuk interaksi klik mouse maupun sentuhan layar (touch).'
+                    ],
+                    tags: ['JavaScript', 'HTML5 Canvas', 'Web Audio API', 'Interactive Logic']
+                }
+            };
+
+            const modal = document.getElementById('project-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalDoneBtn = document.getElementById('modal-done-btn');
+
+            function openProjectModal(projectId) {
+                const data = projectDetails[projectId];
+                if (!data) return;
+
+                document.getElementById('modal-category').textContent = data.category;
+                document.getElementById('modal-title').textContent = data.title;
+                document.getElementById('modal-subtitle').textContent = data.subtitle;
+                document.getElementById('modal-description').textContent = data.description;
+
+                document.getElementById('modal-highlights').innerHTML = data.highlights
+                    .map(item => `<li>${item}</li>`).join('');
+
+                document.getElementById('modal-tags').innerHTML = data.tags
+                    .map(tag => `<span class="px-2.5 py-1 rounded-md bg-charcoal-900 border border-charcoal-700 text-[11px] font-mono text-sage-300">${tag}</span>`).join('');
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeProjectModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            projectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    openProjectModal(card.getAttribute('data-project-id'));
+                });
+            });
+
+            closeModalBtn.addEventListener('click', closeProjectModal);
+            modalDoneBtn.addEventListener('click', closeProjectModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeProjectModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeProjectModal();
+                }
+            });
+
+            // 6. TOAST NOTIFICATION HELPER
+            let toastTimeout;
+            function showToast(message, isError = false) {
+                const toast = document.getElementById('toast-notification');
+                const toastMsg = document.getElementById('toast-message');
+                const toastIcon = document.getElementById('toast-icon');
+
+                toastMsg.textContent = message;
+                if (isError) {
+                    toastIcon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+                    toastIcon.className = 'w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0';
+                } else {
+                    toastIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    toastIcon.className = 'w-7 h-7 rounded-lg bg-sage-500/20 text-sage-400 flex items-center justify-center shrink-0';
+                }
+
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3500);
+            }
+
+            // 7. SALIN EMAIL KE CLIPBOARD (MENGGUNAKAN EXEC_COMMAND UNTUK KOMPATIBILITAS IFRAME)
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            copyEmailBtn.addEventListener('click', () => {
+                const emailText = document.getElementById('email-address').textContent;
+                const tempInput = document.createElement('input');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Alamat email berhasil disalin ke clipboard!');
+                } catch (err) {
+                    showToast('Gagal menyalin email, silakan salin secara manual.', true);
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // 8. VALIDASI & SIMULASI KIRIM FORM KONTAK
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                const email = document.getElementById('sender-email').value.trim();
+                const subject = document.getElementById('sender-subject').value.trim();
+                const message = document.getElementById('sender-message').value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    showToast('Mohon lengkapi semua kolom formulir terlebih dahulu.', true);
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showToast('Format alamat email belum valid.', true);
+                    return;
+                }
+
+                showToast(`Terima kasih, ${name}! Pesan Anda untuk Zahra telah terkirim.`);
+                contactForm.reset();
+            });
+
+            // 9. SCROLL REVEAL & ACTIVE NAVBAR INDICATOR
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 130;
+                    if (window.scrollY >= sectionTop) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('bg-sage-500/20', 'text-sage-300');
+                    if (link.getAttribute('data-section') === currentSection) {
+                        link.classList.add('bg-sage-500/20', 'text-sage-300');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
