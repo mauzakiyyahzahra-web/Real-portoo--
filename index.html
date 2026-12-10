@@ -5,48 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zahra Maulida Zakiyyah â€” Software Developer & Mahasiswi Politeknik IDN</title>
     
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Jersey+25&display=swap');
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Konfigurasi Tema Warna Kalem (Deep Charcoal & Soft Sage Green) -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        charcoal: {
-                            950: '#0e1114',
-                            900: '#121619',
-                            800: '#181d22',
-                            700: '#222930',
-                            600: '#2e3740',
-                        },
-                        sage: {
-                            300: '#a3c2ac',
-                            400: '#7fa68a',
-                            500: '#5e8268',
-                            600: '#496651',
-                        },
-                        cream: {
-                            100: '#e8ecea',
-                            200: '#c8d0cc',
-                            300: '#9aa6a0',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/js/script.js"></script>
 
     <style>
         body {
@@ -237,7 +203,7 @@
                         <div class="relative w-64 sm:w-72 md:w-80 rounded-[1.75rem] overflow-hidden bg-charcoal-800 border-2 border-charcoal-600/90 shadow-2xl">
                             <div class="aspect-[3/4] w-full overflow-hidden bg-charcoal-700">
                                 <img 
-                                    src="WhatsApp Image 2026-08-24 at 10.05.48.jpeg" 
+                                    src="assets/img/WhatsApp Image 2026-12-08 at 08.59.08.jpeg" 
                                     alt="Foto Profil Zahra Maulida Zakiyyah - Mahasiswi Politeknik IDN" 
                                     class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                                     onerror="this.onerror=null; this.src='https://placehold.co/600x800/181d22/7fa68a?text=Zahra+Maulida+Z';"
@@ -306,7 +272,7 @@
                 <div class="lg:col-span-5 bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-8 shadow-lg">
                     <div class="flex items-center gap-4 pb-6 mb-6 border-b border-charcoal-700">
                         <img 
-                            src="WhatsApp Image 2026-08-24 at 10.05.48.jpeg" 
+                            src="assets/img/Screenshot 2026-12-10 151700.png" 
                             alt="Avatar Zahra Maulida Zakiyyah" 
                             class="w-16 h-16 rounded-2xl object-cover object-top border border-sage-400/40"
                             onerror="this.onerror=null; this.src='https://placehold.co/120x120/181d22/7fa68a?text=ZMZ';"
@@ -408,7 +374,7 @@
             </div>
 
             <!-- Grid Kartu Proyek -->
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 reveal">
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 items-stretch reveal">
                 <!-- Proyek 1: Cuan -->
                 <article class="project-card bg-charcoal-800 border border-charcoal-700 rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="webapp" data-project-id="cuan">
                     <div>
@@ -442,9 +408,9 @@
                             <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Livewire</span>
                             <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">MySQL</span>
                         </div>
-                        <span class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
+                        <a href="https://wisata-website.vercel.app" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
                             Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </span>
+                        </a>
                     </div>
                 </article>
 
@@ -479,46 +445,9 @@
                             <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">HTML/CSS</span>
                             <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">JavaScript</span>
                         </div>
-                        <span class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
+                        <a href="https://system-sekolah.mauzakiyyah.my.id/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
                             Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </span>
-                    </div>
-                </article>
-
-                <!-- Proyek 3: Explore Indonesia -->
-                <article class="project-card bg-charcoal-800 border border-charcoal-700 rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="webapp" data-project-id="explore-indonesia">
-                    <div>
-                        <div class="h-48 bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-sage-600/20 p-6 flex flex-col justify-between border-b border-charcoal-700 relative overflow-hidden">
-                            <div class="flex items-center justify-between z-10">
-                                <span class="px-3 py-1 rounded-lg bg-charcoal-900/90 border border-charcoal-600 font-mono text-xs text-sage-300">Frontend Web</span>
-                                <span class="w-9 h-9 rounded-xl bg-charcoal-900/80 border border-charcoal-700 flex items-center justify-center text-sage-400">
-                                    <i class="fa-solid fa-compass"></i>
-                                </span>
-                            </div>
-                            <div class="z-10">
-                                <p class="font-mono text-xs text-cream-300">Interactive Tourism Platform</p>
-                                <h3 class="text-2xl font-extrabold text-cream-100 tracking-tight mt-0.5">Explore Indonesia</h3>
-                            </div>
-                            <i class="fa-solid fa-map-location-dot absolute -right-4 -bottom-4 text-8xl text-sage-400/10"></i>
-                        </div>
-
-                        <div class="p-6">
-                            <h4 class="text-lg font-bold text-cream-100 mb-2">Website Pariwisata Interaktif Nusantara</h4>
-                            <p class="text-cream-300 text-sm leading-relaxed mb-5">
-                                Platform informasi destinasi wisata unggulan di Indonesia yang dilengkapi galeri interaktif, filter wilayah, dan panduan perjalanan yang responsif di berbagai ukuran layar.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2 border-t border-charcoal-700/50">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">HTML5</span>
-                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Tailwind CSS</span>
-                            <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">JavaScript</span>
-                        </div>
-                        <span class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
-                            Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </span>
+                        </a>
                     </div>
                 </article>
 
@@ -553,9 +482,9 @@
                             <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Canvas / 3D</span>
                             <span class="px-2.5 py-1 rounded-md bg-charcoal-900 text-[11px] font-mono text-sage-300">Web Audio</span>
                         </div>
-                        <span class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
+                        <a href="https://game2-mu-pink.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sage-400 inline-flex items-center gap-1 shrink-0">
                             Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </span>
+                        </a>
                     </div>
                 </article>
             </div>
@@ -592,7 +521,36 @@
                     </div>
                 </div>
 
-                <!-- Item 2: Pengalaman Kolaborasi & Proyek -->
+                <!-- Item 2: Pendidikan Sebelumnya & Organisasi -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-charcoal-600 border-2 border-sage-400 ring-4 ring-charcoal-900"></span>
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-7 shadow-md">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center gap-2 font-mono text-xs text-cream-200 bg-charcoal-900 border border-charcoal-600 px-3 py-1 rounded-lg w-fit">
+                                <i class="fa-solid fa-award text-sage-400"></i> Pendidikan Sebelumnya & Organisasi
+                            </span>
+                            <span class="text-xs font-mono text-cream-300">Pondok Pesantren Fath Darut Tafsir</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <h3 class="text-base font-bold text-cream-100">Pendidikan</h3>
+                                <p class="text-sm font-semibold text-sage-400 mt-1">SMA — Pondok Pesantren Fath Darut Tafsir</p>
+                                <p class="text-sm text-cream-300 leading-relaxed mt-1">Lulus dengan pengalaman belajar yang menekankan kedisiplinan, bahasa, dan kepemimpinan.</p>
+                                <p class="text-sm font-semibold text-sage-400 mt-3">SMP — Pondok Pesantren Al Madinah</p>
+                                <p class="text-sm text-cream-300 leading-relaxed mt-1">Membangun fondasi karakter dan kemandirian belajar.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-cream-100">Pengalaman Organisasi</h3>
+                                <p class="text-sm font-semibold text-sage-400 mt-1">Ketua Bagian Bahasa (OSIS)</p>
+                                <p class="text-sm text-cream-300 leading-relaxed mt-1">Mengordinasikan pembiasaan bahasa Arab dan Inggris serta membimbing anggota divisi.</p>
+                                <p class="text-sm font-semibold text-sage-400 mt-3">Ketua OSIS</p>
+                                <p class="text-sm text-cream-300 leading-relaxed mt-1">Memimpin pengurus OSIS dalam merencanakan dan menjalankan program kerja pesantren.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Pengalaman Kolaborasi & Proyek -->
                 <div class="relative pl-8 sm:pl-10">
                     <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-charcoal-600 border-2 border-sage-400 ring-4 ring-charcoal-900"></span>
                     <div class="bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-7 shadow-md">
@@ -640,7 +598,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="text-xs text-cream-300">Email</p>
-                                <p id="email-address" class="text-sm font-mono font-medium text-cream-100 truncate">zahra.trpl2026@.idn.ac.id</p>
+                                <p id="email-address" class="text-sm font-mono font-medium text-cream-100 truncate">mauzakiyyahzahra@gmail.com</p>
                             </div>
                         </div>
                         <button id="copy-email-btn" type="button" title="Salin Email" class="px-3 py-2 rounded-xl bg-charcoal-900 hover:bg-sage-500 text-cream-200 hover:text-charcoal-950 border border-charcoal-600 text-xs font-semibold transition-all shrink-0">
@@ -676,6 +634,9 @@
                 <!-- Formulir Pesan Interaktif -->
                 <div class="lg:col-span-7 bg-charcoal-800 border border-charcoal-700 rounded-3xl p-6 sm:p-8 shadow-lg">
                     <form id="contact-form" class="space-y-4" novalidate>
+                        <input type="hidden" name="_subject" value="Pesan dari formulir portofolio Zahra">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="sender-name" class="block text-xs font-semibold text-cream-200 mb-1.5">Nama Lengkap</label>
@@ -766,369 +727,6 @@
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Set tahun otomatis di footer
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-
-            // 1. TYPING EFFECT DI HERO SECTION
-            const roles = [
-                "Software Developer",
-                "Web Developer",
-                "UI/UX Enthusiast",
-                "Mahasiswi Politeknik IDN"
-            ];
-            const typingElement = document.getElementById('typing-text');
-            let roleIndex = 0;
-            let charIndex = 0;
-            let isDeleting = false;
-
-            function typeEffect() {
-                const currentRole = roles[roleIndex];
-                if (isDeleting) {
-                    typingElement.textContent = currentRole.substring(0, charIndex - 1);
-                    charIndex--;
-                } else {
-                    typingElement.textContent = currentRole.substring(0, charIndex + 1);
-                    charIndex++;
-                }
-
-                let speed = isDeleting ? 45 : 95;
-
-                if (!isDeleting && charIndex === currentRole.length) {
-                    speed = 1800; // Jeda saat teks selesai diketik
-                    isDeleting = true;
-                } else if (isDeleting && charIndex === 0) {
-                    isDeleting = false;
-                    roleIndex = (roleIndex + 1) % roles.length;
-                    speed = 350;
-                }
-
-                setTimeout(typeEffect, speed);
-            }
-            typeEffect();
-
-            // 2. MOBILE MENU TOGGLE
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
-            });
-
-            // 3. DATA & INTERAKTIVITAS KEAHLIAN (SKILLS TABS)
-            const skillsData = {
-                web: [
-                    { name: "HTML5 & CSS3", level: 70, icon: "fa-brands fa-html5", desc: "Struktur semantik & layout responsif modern" },
-                    { name: "JavaScript (ES6+)", level: 50, icon: "fa-brands fa-js", desc: "Manipulasi DOM, interaktivitas & logika aplikasi" },
-                    { name: "PHP & Laravel", level: 67, icon: "fa-brands fa-laravel", desc: "Pengembangan backend MVC, routing & autentikasi" },
-                    { name: "Laravel Livewire", level:65, icon: "fa-solid fa-bolt", desc: "Antarmuka reaktif full-stack tanpa reload" },
-                    { name: "MySQL Database", level: 65, icon: "fa-solid fa-database", desc: "Perancangan skema relasional & query efisien" },
-                    { name: "Tailwind CSS", level: 70, icon: "fa-solid fa-wind", desc: "Styling cepat dengan sistem desain konsisten" }
-                ],
-                design: [
-                    { name: "Figma Prototyping", level: 50, icon: "fa-brands fa-figma", desc: "Wireframing, komponen UI & prototipe interaktif" },
-                    { name: "Responsive Web Design", level: 54, icon: "fa-solid fa-mobile-screen", desc: "Adaptasi optimal untuk layar mobile hingga desktop" },
-                    { name: "UI Color & Typography", level: 63, icon: "fa-solid fa-palette", desc: "Pemilihan palet warna nyaman & hierarki visual" },
-                    { name: "Digital Illustration", level: 55, icon: "fa-solid fa-pen-nib", desc: "Aset visual, ikonografi & karakter 2D" }
-                ],
-                other: [
-                    { name: "Game Logic & Interactive", level: 62, icon: "fa-solid fa-gamepad", desc: "Mekanika game edukasi, skor & interaksi sentuh" },
-                    { name: "Git & GitHub", level: 75, icon: "fa-brands fa-git-alt", desc: "Version control, branching & kolaborasi tim" },
-                    { name: "Product Requirement (PRD)", level: 70, icon: "fa-solid fa-file-lines", desc: "Dokumentasi alur sistem & spesifikasi fitur" }
-                ]
-            };
-
-            const skillsContainer = document.getElementById('skills-container');
-            const skillTabBtns = document.querySelectorAll('.skill-tab-btn');
-
-            function renderSkills(category) {
-                const items = skillsData[category] || [];
-                skillsContainer.innerHTML = items.map(skill => `
-                    <div class="bg-charcoal-800 border border-charcoal-700 hover:border-sage-400/40 rounded-2xl p-5 transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-sage-500/15 border border-sage-400/30 flex items-center justify-center text-sage-400">
-                                    <i class="${skill.icon} text-lg"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-cream-100 text-sm sm:text-base">${skill.name}</h3>
-                                    <p class="text-xs text-cream-300">${skill.desc}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-4">
-                            <div class="flex justify-between text-xs font-mono mb-1.5">
-                                <span class="text-cream-300">Penguasaan</span>
-                                <span class="text-sage-400 font-semibold">${skill.level}%</span>
-                            </div>
-                            <div class="w-full h-2 bg-charcoal-900 rounded-full overflow-hidden">
-                                <div class="skill-bar-fill h-full bg-sage-400 rounded-full transition-all duration-700 ease-out" style="width: 0%" data-target="${skill.level}%"></div>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-
-                // Trigger animasi width bar setelah elemen masuk ke DOM
-                requestAnimationFrame(() => {
-                    document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-                        bar.style.width = bar.getAttribute('data-target');
-                    });
-                });
-            }
-
-            // Render tab default
-            renderSkills('web');
-
-            skillTabBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    skillTabBtns.forEach(b => {
-                        b.classList.remove('active', 'bg-sage-500', 'text-charcoal-950');
-                        b.classList.add('text-cream-200');
-                    });
-                    btn.classList.add('active', 'bg-sage-500', 'text-charcoal-950');
-                    btn.classList.remove('text-cream-200');
-                    renderSkills(btn.getAttribute('data-skill-tab'));
-                });
-            });
-
-            // 4. FILTER KATEGORI PROYEK
-            const filterBtns = document.querySelectorAll('.project-filter-btn');
-            const projectCards = document.querySelectorAll('.project-card');
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const filterValue = btn.getAttribute('data-filter');
-
-                    filterBtns.forEach(b => {
-                        b.classList.remove('active', 'bg-sage-500', 'text-charcoal-950');
-                        b.classList.add('bg-charcoal-800', 'text-cream-200', 'border', 'border-charcoal-700');
-                    });
-                    btn.classList.add('active', 'bg-sage-500', 'text-charcoal-950');
-                    btn.classList.remove('bg-charcoal-800', 'text-cream-200', 'border', 'border-charcoal-700');
-
-                    projectCards.forEach(card => {
-                        const category = card.getAttribute('data-category');
-                        if (filterValue === 'all' || category === filterValue) {
-                            card.style.display = 'flex';
-                            setTimeout(() => {
-                                card.style.opacity = '1';
-                                card.style.transform = 'translateY(0)';
-                            }, 20);
-                        } else {
-                            card.style.opacity = '0';
-                            card.style.transform = 'translateY(12px)';
-                            setTimeout(() => {
-                                card.style.display = 'none';
-                            }, 250);
-                        }
-                    });
-                });
-            });
-
-            // 5. MODAL DETAIL PROYEK
-            const projectDetails = {
-                'cuan': {
-                    category: 'Web Application â€¢ Full-Stack',
-                    title: 'Cuan â€” Sistem Manajemen & Registrasi',
-                    subtitle: 'Proyek Kolaborasi Pengembangan Web',
-                    description: 'Cuan merupakan aplikasi web yang dirancang untuk mengelola proses registrasi pengguna, pencatatan transaksi/data, serta dashboard pemantauan secara real-time menggunakan arsitektur Laravel dan komponen interaktif Livewire.',
-                    highlights: [
-                        'Implementasi sistem registrasi dan autentikasi pengguna yang aman.',
-                        'Pengelolaan data terintegrasi dengan basis data relasional MySQL.',
-                        'Antarmuka dinamis berbasis Laravel Livewire dengan performa responsif.'
-                    ],
-                    tags: ['PHP', 'Laravel', 'Livewire', 'MySQL', 'Tailwind CSS']
-                },
-                'dashboard-guru': {
-                    category: 'UI/UX Design & Web Prototype',
-                    title: 'Dashboard Jadwal & Presensi Guru',
-                    subtitle: 'Sistem Informasi Manajemen Sekolah',
-                    description: 'Perancangan pengalaman pengguna (UI/UX) dan prototipe web untuk memudahkan pihak sekolah dan tenaga pengajar memantau jadwal pelajaran harian serta rekapitulasi kehadiran secara efisien.',
-                    highlights: [
-                        'Penyusunan Product Requirements Document (PRD) dan user flow lengkap.',
-                        'Desain antarmuka kalem dengan palet hijau lembut yang ramah di mata.',
-                        'Tampilan tabel jadwal dan status presensi yang adaptif di perangkat mobile.'
-                    ],
-                    tags: ['Figma', 'PRD', 'UI/UX Research', 'HTML/CSS', 'JavaScript']
-                },
-                'explore-indonesia': {
-                    category: 'Frontend Web Development',
-                    title: 'Explore Indonesia',
-                    subtitle: 'Platform Informasi Pariwisata Nusantara',
-                    description: 'Website informatif yang memperkenalkan keindahan destinasi wisata dari berbagai provinsi di Indonesia dengan penyajian visual yang terstruktur dan navigasi eksplorasi yang mudah.',
-                    highlights: [
-                        'Katalog destinasi wisata interaktif dengan ringkasan informasi budaya & lokasi.',
-                        'Tata letak modern menggunakan pendekatan mobile-first responsive design.',
-                        'Optimasi pemuatan gambar dan interaksi ringan berbasis Vanilla JavaScript.'
-                    ],
-                    tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI']
-                },
-                'edu-game': {
-                    category: 'Game & Interactive Media',
-                    title: 'Game Edukasi PAUD & Simulasi Arena 3D',
-                    subtitle: 'Media Pembelajaran & Eksplorasi Interaktif',
-                    description: 'Kumpulan permainan interaktif berbasis browser yang menggabungkan edukasi dasar untuk anak usia dini serta eksperimen visual 3D dengan kontrol yang intuitif.',
-                    highlights: [
-                        'Mekanika permainan edukatif (pengenalan bentuk, warna, dan logika dasar).',
-                        'Efek audio sintetis interaktif tanpa ketergantungan file eksternal.',
-                        'Dukungan penuh untuk interaksi klik mouse maupun sentuhan layar (touch).'
-                    ],
-                    tags: ['JavaScript', 'HTML5 Canvas', 'Web Audio API', 'Interactive Logic']
-                }
-            };
-
-            const modal = document.getElementById('project-modal');
-            const closeModalBtn = document.getElementById('close-modal-btn');
-            const modalDoneBtn = document.getElementById('modal-done-btn');
-
-            function openProjectModal(projectId) {
-                const data = projectDetails[projectId];
-                if (!data) return;
-
-                document.getElementById('modal-category').textContent = data.category;
-                document.getElementById('modal-title').textContent = data.title;
-                document.getElementById('modal-subtitle').textContent = data.subtitle;
-                document.getElementById('modal-description').textContent = data.description;
-
-                document.getElementById('modal-highlights').innerHTML = data.highlights
-                    .map(item => `<li>${item}</li>`).join('');
-
-                document.getElementById('modal-tags').innerHTML = data.tags
-                    .map(tag => `<span class="px-2.5 py-1 rounded-md bg-charcoal-900 border border-charcoal-700 text-[11px] font-mono text-sage-300">${tag}</span>`).join('');
-
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeProjectModal() {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.style.overflow = '';
-            }
-
-            projectCards.forEach(card => {
-                card.addEventListener('click', () => {
-                    openProjectModal(card.getAttribute('data-project-id'));
-                });
-            });
-
-            closeModalBtn.addEventListener('click', closeProjectModal);
-            modalDoneBtn.addEventListener('click', closeProjectModal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeProjectModal();
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-                    closeProjectModal();
-                }
-            });
-
-            // 6. TOAST NOTIFICATION HELPER
-            let toastTimeout;
-            function showToast(message, isError = false) {
-                const toast = document.getElementById('toast-notification');
-                const toastMsg = document.getElementById('toast-message');
-                const toastIcon = document.getElementById('toast-icon');
-
-                toastMsg.textContent = message;
-                if (isError) {
-                    toastIcon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
-                    toastIcon.className = 'w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0';
-                } else {
-                    toastIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
-                    toastIcon.className = 'w-7 h-7 rounded-lg bg-sage-500/20 text-sage-400 flex items-center justify-center shrink-0';
-                }
-
-                toast.classList.remove('translate-y-24', 'opacity-0');
-                clearTimeout(toastTimeout);
-                toastTimeout = setTimeout(() => {
-                    toast.classList.add('translate-y-24', 'opacity-0');
-                }, 3500);
-            }
-
-            // 7. SALIN EMAIL KE CLIPBOARD (MENGGUNAKAN EXEC_COMMAND UNTUK KOMPATIBILITAS IFRAME)
-            const copyEmailBtn = document.getElementById('copy-email-btn');
-            copyEmailBtn.addEventListener('click', () => {
-                const emailText = document.getElementById('email-address').textContent;
-                const tempInput = document.createElement('input');
-                tempInput.value = emailText;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                try {
-                    document.execCommand('copy');
-                    showToast('Alamat email berhasil disalin ke clipboard!');
-                } catch (err) {
-                    showToast('Gagal menyalin email, silakan salin secara manual.', true);
-                }
-                document.body.removeChild(tempInput);
-            });
-
-            // 8. VALIDASI & SIMULASI KIRIM FORM KONTAK
-            const contactForm = document.getElementById('contact-form');
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = document.getElementById('sender-name').value.trim();
-                const email = document.getElementById('sender-email').value.trim();
-                const subject = document.getElementById('sender-subject').value.trim();
-                const message = document.getElementById('sender-message').value.trim();
-
-                if (!name || !email || !subject || !message) {
-                    showToast('Mohon lengkapi semua kolom formulir terlebih dahulu.', true);
-                    return;
-                }
-
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    showToast('Format alamat email belum valid.', true);
-                    return;
-                }
-
-                showToast(`Terima kasih, ${name}! Pesan Anda untuk Zahra telah terkirim.`);
-                contactForm.reset();
-            });
-
-            // 9. SCROLL REVEAL & ACTIVE NAVBAR INDICATOR
-            const revealElements = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.12 });
-
-            revealElements.forEach(el => revealObserver.observe(el));
-
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-link');
-
-            window.addEventListener('scroll', () => {
-                let currentSection = '';
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop - 130;
-                    if (window.scrollY >= sectionTop) {
-                        currentSection = section.getAttribute('id');
-                    }
-                });
-
-                navLinks.forEach(link => {
-                    link.classList.remove('bg-sage-500/20', 'text-sage-300');
-                    if (link.getAttribute('data-section') === currentSection) {
-                        link.classList.add('bg-sage-500/20', 'text-sage-300');
-                    }
-                });
-            });
-        });
-    </script>
+    
 </body>
 </html>
